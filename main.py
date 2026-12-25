@@ -85,7 +85,7 @@ def render(out_path):
     # Cream clubhouse card, slimmer than a full table: it sits low so the
     # wisp and its trail own the top half, while dark-on-cream numerals
     # keep every byte count readable at a glance.
-    px0, py0, px1, py1 = 44, 428, 980, 856
+    px0, py0, px1, py1 = 44, 410, 980, 862
     ink = (20, 56, 40)
     panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
@@ -116,23 +116,25 @@ def render(out_path):
         cy = row_top + row * row_h
         mid = cy + row_h / 2
         # Hole number in a gold-ringed disc.
-        r = 19
+        r = 21
         d.ellipse([cx, mid - r, cx + 2 * r, mid + r],
                   fill=(16, 84, 56, 255))
         d.text((cx + r, mid), str(num), font=sans_b(21), fill=cream, anchor="mm")
         # Name + quiet par beneath.
-        d.text((cx + 54, mid - 25), name, font=sans_b(31), fill=ink)
+        d.text((cx + 58, mid - 29), name, font=sans_b(32), fill=ink)
         delta = byts - par
         sign = "-" if delta < 0 else "+"
-        d.text((cx + 55, mid + 13), f"par {par} · {sign}{abs(delta)} vs par",
-               font=sans_b(20), fill=(22, 110, 66) if delta < 0 else (178, 84, 44))
-        # Bytes, the hero numerals. No row rules: the spacing alone guides
-        # the eye, and rules would strike through the quiet par lines.
+        d.text((cx + 59, mid + 10), f"par {par} · {sign}{abs(delta)}",
+               font=sans_b(21), fill=(22, 110, 66) if delta < 0 else (178, 84, 44))
+        # Bytes, the hero numerals; a faint rule separates each row.
         d.text((cr, mid), str(byts), font=serif(60),
                fill=(14, 92, 58) if byts <= par else (178, 84, 44), anchor="rm")
+        if row < 4:
+            d.line([cx, cy + row_h - 1, cr, cy + row_h - 1],
+                   fill=(20, 56, 40, 42), width=1)
 
     # ---- Total strip -----------------------------------------------------
-    shadow_text(W // 2, 872, f"TOTAL  {TOTAL:,} BYTES", serif(62), cream, anchor="ma")
+    shadow_text(W // 2, 876, f"TOTAL  {TOTAL:,} BYTES", serif(60), cream, anchor="ma")
     tracked(W // 2, 950, f"PAR {PAR:,}  ·  {PAR - TOTAL} UNDER PAR",
             sans_b(28), gold, tracking=4, anchor="ma")
 
