@@ -78,12 +78,14 @@ def render(out_path):
     # ---- Title block, upper left, clear of the wisp --------------------
     tracked(56, 44, "THE WISP OPEN", sans_b(30), gold, tracking=10)
     shadow_text(52, 84, "warcomander", serif(96), cream)
-    tracked(58, 196, "10 OF 10 HOLES SOLVED", sans_b(27), gold, tracking=5)
-    tracked(58, 232, "BYTES ARE STROKES", sans_b(24), (196, 210, 196), tracking=5)
+    tracked(60, 198, "10 OF 10 HOLES SOLVED · BYTES ARE STROKES",
+            sans_b(26), (0, 0, 0, 170), tracking=4)
+    tracked(58, 196, "10 OF 10 HOLES SOLVED · BYTES ARE STROKES",
+            sans_b(26), gold, tracking=4)
 
     # A proper flag where the wisp's trail lands, just above the card:
     # cream pole, red pennant with a shaded fold, soft ground shadow.
-    fx, ftop, fbot = 876, 318, 414
+    fx, ftop, fbot = 876, 296, 396
     d.ellipse([fx - 34, fbot - 7, fx + 34, fbot + 7], fill=(0, 0, 0, 90))
     d.line([fx, ftop, fx, fbot], fill=(246, 238, 214, 255), width=4)
     d.polygon([(fx, ftop), (fx + 62, ftop + 17), (fx, ftop + 36)],
@@ -96,7 +98,7 @@ def render(out_path):
     # Cream clubhouse card, slimmer than a full table: it sits low so the
     # wisp and its trail own the top half, while dark-on-cream numerals
     # keep every byte count readable at a glance.
-    px0, py0, px1, py1 = 44, 410, 980, 862
+    px0, py0, px1, py1 = 44, 392, 980, 862
     ink = (20, 56, 40)
     panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
