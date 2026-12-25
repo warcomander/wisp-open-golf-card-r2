@@ -82,11 +82,17 @@ def render(out_path):
     tracked(58, 232, "BYTES ARE STROKES", sans_b(24), (196, 210, 196), tracking=5)
 
     # ---- Scorecard panel ------------------------------------------------
+    # Cream clubhouse card, slimmer than a full table: it sits low so the
+    # wisp and its trail own the top half, while dark-on-cream numerals
+    # keep every byte count readable at a glance.
     px0, py0, px1, py1 = 44, 428, 980, 856
+    ink = (20, 56, 40)
     panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pd = ImageDraw.Draw(panel)
+    pd.rounded_rectangle([px0, py0 + 6, px1, py1 + 6], radius=26,
+                         fill=(0, 0, 0, 110))
     pd.rounded_rectangle([px0, py0, px1, py1], radius=26,
-                         fill=(6, 28, 24, 236), outline=gold + (255,), width=2)
+                         fill=(248, 240, 218, 246), outline=gold + (255,), width=3)
     img.paste(Image.alpha_composite(img.convert("RGBA"), panel).convert("RGB"), (0, 0))
     d = ImageDraw.Draw(img, "RGBA")
 
@@ -94,13 +100,13 @@ def render(out_path):
     col_r = [px0 + 452, px1 - 36]          # right edge (bytes align here)
     head_y = py0 + 20
     for cx, cr in zip(col_x, col_r):
-        tracked(cx, head_y, "HOLE", sans_b(21), gold_dim, tracking=4)
-        label = "BYTES"
+        tracked(cx, head_y, "HOLE", sans_b(21), (122, 96, 58), tracking=4)
+        label = "BYTES = STROKES"
         tw = d.textlength(label, font=sans_b(21)) + 4 * (len(label) - 1)
-        tracked(cr - tw, head_y, label, sans_b(21), gold_dim, tracking=4)
-    d.line([px0 + 36, head_y + 38, px1 - 36, head_y + 38], fill=gold + (90,), width=1)
+        tracked(cr - tw, head_y, label, sans_b(21), (122, 96, 58), tracking=4)
+    d.line([px0 + 36, head_y + 38, px1 - 36, head_y + 38], fill=(122, 96, 58, 110), width=1)
     d.line([(px0 + px1) // 2, py0 + 24, (px0 + px1) // 2, py1 - 24],
-           fill=gold + (70,), width=1)
+           fill=(122, 96, 58, 80), width=1)
 
     row_top = head_y + 52
     row_h = (py1 - 18 - row_top) / 5
@@ -112,17 +118,18 @@ def render(out_path):
         # Hole number in a gold-ringed disc.
         r = 19
         d.ellipse([cx, mid - r, cx + 2 * r, mid + r],
-                  fill=(16, 74, 54, 255), outline=gold + (255,), width=2)
+                  fill=(16, 84, 56, 255))
         d.text((cx + r, mid), str(num), font=sans_b(21), fill=cream, anchor="mm")
         # Name + quiet par beneath.
-        d.text((cx + 54, mid - 25), name, font=sans_b(31), fill=cream)
+        d.text((cx + 54, mid - 25), name, font=sans_b(31), fill=ink)
         delta = byts - par
         sign = "-" if delta < 0 else "+"
-        d.text((cx + 55, mid + 13), f"par {par} · {sign}{abs(delta)}",
-               font=sans_b(20), fill=(150, 214, 168) if delta < 0 else (226, 178, 120))
+        d.text((cx + 55, mid + 13), f"par {par} · {sign}{abs(delta)} vs par",
+               font=sans_b(20), fill=(22, 110, 66) if delta < 0 else (178, 84, 44))
         # Bytes, the hero numerals. No row rules: the spacing alone guides
         # the eye, and rules would strike through the quiet par lines.
-        d.text((cr, mid), str(byts), font=serif(58), fill=gold, anchor="rm")
+        d.text((cr, mid), str(byts), font=serif(60),
+               fill=(14, 92, 58) if byts <= par else (178, 84, 44), anchor="rm")
 
     # ---- Total strip -----------------------------------------------------
     shadow_text(W // 2, 872, f"TOTAL  {TOTAL:,} BYTES", serif(62), cream, anchor="ma")
